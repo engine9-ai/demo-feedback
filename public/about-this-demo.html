@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this demo · Riverbend Community Garden</title>
+<meta name="description" content="How this demo site sends bug reports to Folio.">
+<link rel="icon" href="/leaf.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<p class="demo-banner">A demo site for Folio's Report a problem button. Riverbend Community Garden is made up. <a href="/about-this-demo">About this demo</a></p>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/leaf.svg" alt="" width="28" height="28"> Riverbend Community Garden</a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/plots">Rent a plot</a><a href="/events">Events</a><a href="/about-this-demo" aria-current="page">About this demo</a></nav>
+</header>
+<main>
+<h1>About this demo</h1>
+<p class="lead">This site shows that any website can collect bug reports into Folio with one script tag. It is plain HTML on Cloudflare: no engine9 core, no build step, no server code, no keys.</p>
+<h2>Try it</h2>
+<ol>
+  <li>Click <strong>Report a problem</strong> in the bottom right corner of any page.</li>
+  <li>Sign in with your email in the window that opens (Folio uses Delegate, engine9's sign-in). You need access to the demo's folder in Folio; ask the engine9 team to add you.</li>
+  <li>Choose <strong>Design</strong> or <strong>Function</strong>, say what's wrong and press Send. Each report becomes a new folio, with the page's address, your screen size and browser.</li>
+</ol>
+<h2>Problems we left in on purpose</h2>
+<ul>
+  <li><a href="/plots">Rent a plot</a>: <em>Send my application</em> does nothing (Function).</li>
+  <li><a href="/events">Events</a>: the photos are squashed out of shape (Design).</li>
+  <li><a href="/events">Events</a>: <em>Add all events to my calendar</em> leads to a missing file (Function).</li>
+  <li>Every page: the footer text is very hard to read (Design).</li>
+</ul>
+<h2>What the site adds</h2>
+<p>One line before <code>&lt;/body&gt;</code>:</p>
+<pre><code>&lt;script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" async&gt;&lt;/script&gt;</code></pre>
+<p>And, because it sends a Content-Security-Policy, Folio's address in <code>script-src</code> and <code>frame-src</code>. The button's panel is a Folio page: this site never sees who signed in or what they wrote.</p>
+</main>
+<footer class="site-footer">
+  <p>Riverbend Community Garden · 14 Mill Lane · Open dawn to dusk</p>
+</footer>
+<!-- Folio's Report a problem button: the only line this site needs. -->
+<script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" async></script>
+</body>
+</html>

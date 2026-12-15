@@ -1,0 +1,13 @@
+{
+  "name": "demo-feedback",
+  "private": true,
+  "description": "A plain HTML site with Folio's Report a problem button: no engine9 core, no build.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "set-site": "node scripts/set-site.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.0"
+  }
+}

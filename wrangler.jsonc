@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Static files only: no Worker code, no engine9 core. Cloudflare serves public/ as it is, with the headers in
+  // public/_headers (the Content-Security-Policy that lets Folio's button in).
+  "name": "demo-feedback",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "demo-feedback.engine9.io", "custom_domain": true }]
+}

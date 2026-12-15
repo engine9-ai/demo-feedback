@@ -1,0 +1,7 @@
+# The site's Content-Security-Policy. Folio's button needs two things from it, and nothing else:
+#   script-src https://folio.engine9.io   the button's script
+#   frame-src  https://folio.engine9.io   the side panel, which is a Folio page
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://folio.engine9.io; frame-src https://folio.engine9.io; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
