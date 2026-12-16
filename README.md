@@ -3,15 +3,21 @@
 A plain HTML website with Folio's **Report a problem** button, at **https://demo-feedback.engine9.io**.
 
 It shows that any site can send bug reports to Folio with one script tag: no engine9 core, no build step, no server
-code and no keys. The site is a made-up community garden with four pages and a few problems left in on purpose (see
-`public/about-this-demo.html`), so there is something to report.
+code and no keys. The site is the Department of Second Opinions, a made-up government department that solicits
+feedback but can never reach a consensus. Its four pages (Home, Our Departments, Findings & Opinions, Have Your Say)
+have a few imperfections left in on purpose and not labelled, so there is something to report: a heading in a
+different size, an image out of line, a gap that is far too big, an empty chair captioned "Our Director of
+Decisions", a chart with a needlessly complicated legend, two figures that contradict each other, a "Pending
+Approval" button that does nothing, and a long-winded paragraph about brevity.
 
 ## What makes the button work
 
 - **One tag on every page**, before `</body>`:
   ```html
-  <script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-xxxxxxxx" async></script>
+  <script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-xxxxxxxx" data-label="Have your say" async></script>
   ```
+  `data-label` renames the button. The calls to action on Have Your Say (and a few elsewhere, marked
+  `data-open-feedback`) press that button from `public/site.js`, because the embed has no API to open its panel.
 - **The site's Content-Security-Policy** (`public/_headers`) allows `https://folio.engine9.io` in `script-src` and
   `frame-src`. Nothing else is needed.
 
@@ -34,7 +40,9 @@ The only step for a person is signing in when they send a report.
 ## Files
 
 - `public/*.html`: the pages. Each has the same header, footer and Folio tag; there is no template.
-- `public/styles.css`, `public/site.js` (the plot form, with its planted problem), `public/*.svg` (images).
+- `public/styles.css`, `public/site.js` (opens the feedback panel from calls to action), `public/*.svg` (the crest
+  and illustrations).
+- `public/_redirects`: the old garden pages (`/plots`, `/events`) go to their nearest replacements.
 - `public/_headers`: the security headers, including the Content-Security-Policy.
 - `wrangler.jsonc`: static files only, no Worker code.
 
