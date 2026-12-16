@@ -29,22 +29,23 @@
   <div class="wrap">
     <p class="eyebrow">About this demo</p>
     <h1>A fictional department, a real feedback tool.</h1>
-    <p class="lead">The Department of Second Opinions is made up. It exists so you have somewhere to try Folio’s feedback button: a site that would very much like your opinion.</p>
+    <p class="lead">The Department of Second Opinions is made up. It exists so you have somewhere to try Folio’s review tool: a site that would very much like your opinion.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap prose">
     <h2>Try it</h2>
     <ol>
-      <li>Press <strong>Have your say</strong> in the bottom right corner of any page, or one of the options on <a href="/have-your-say">Have Your Say</a>.</li>
-      <li>Press <strong>Log in with Google</strong> in the panel. This tab signs you in to Folio (through Delegate, engine9’s sign-in) and comes back to the same page with the panel open; no extra window. You need access to the demo’s folder in Folio; ask the engine9 team to add you.</li>
-      <li>Choose <strong>Design</strong> or <strong>Function</strong>, say what’s wrong and press Send. Each report becomes a new folio, with the page’s address, your screen size and your browser.</li>
+      <li><a href="/?folio_review">Start a review</a> (or choose an option on <a href="/have-your-say">Have Your Say</a>). A bar appears at the bottom of the page. Without that, visitors see nothing: the site looks exactly as it would live.</li>
+      <li>Press <strong>Login</strong> on the bar. This tab goes through Delegate (engine9’s sign-in) to Google and comes back to the same page. Use <em>Switch email</em> if it picks the wrong address. You need access to the demo’s folder in Folio, or a review link from the engine9 team.</li>
+      <li>Press <strong>Comment</strong> and click the thing that is wrong. Choose <em>Looks wrong</em> or <em>Doesn’t work</em>, say what should change and press Send. Or press <strong>What do you think?</strong> for a verdict on the whole page.</li>
+      <li>Each comment becomes a new folio, with the page, the element you clicked, the review round, your screen size and your browser. A numbered pin marks the spot when you come back.</li>
     </ol>
-    <p>There is plenty to object to. Most of it is on purpose, and all of it is fair game. The notices, rulings and statistics are jokes; the feedback button is not.</p>
+    <p>There is plenty to object to. Most of it is on purpose, and all of it is fair game. The notices, rulings and statistics are jokes; the review tool is not.</p>
     <h2>What the site adds</h2>
     <p>One line before <code>&lt;/body&gt;</code>:</p>
-    <pre><code>&lt;script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" async&gt;&lt;/script&gt;</code></pre>
-    <p>This site also sets <code>data-label="Have your say"</code> to rename the button. Because it sends a Content-Security-Policy, it lists Folio’s address in <code>script-src</code> and <code>frame-src</code>. The panel is a Folio page: this site never sees who signed in or what they wrote.</p>
+    <pre><code>&lt;script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" async&gt;&lt;/script&gt;</code></pre>
+    <p>Because this site sends a Content-Security-Policy, it lists Folio’s address in <code>script-src</code> and <code>connect-src</code>, and Delegate’s for the Login widget. The script runs on the page (that is how it knows what you clicked), but it only ever holds a review token that can file comments for this site as you; never your Folio sign-in.</p>
     <p>It is plain HTML on Cloudflare: no engine9 core, no build step, no server code and no keys.</p>
   </div>
 </section>
@@ -79,7 +80,7 @@
   </div>
 </aside>
 <script src="/site.js" defer></script>
-<!-- Folio's feedback button: the only line this site needs. -->
-<script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" data-label="Have your say" async></script>
+<!-- Folio's review tool: the only line this site needs. It shows nothing until a review starts (?folio_review). -->
+<script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" async></script>
 </body>
 </html>

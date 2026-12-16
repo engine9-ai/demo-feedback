@@ -1,7 +1,10 @@
-# The site's Content-Security-Policy. Folio's button needs two things from it, and nothing else:
-#   script-src https://folio.engine9.io   the button's script
-#   frame-src  https://folio.engine9.io   the side panel, which is a Folio page
+# The site's Content-Security-Policy. Folio's review tool needs these from it, and nothing else:
+#   script-src  https://folio.engine9.io     the review script, and the Login widget it loads from Folio
+#   connect-src https://folio.engine9.io     the script sends comments to Folio and reads back its pins
+#   connect-src https://delegate.network     the Login widget checks Delegate's keys
+#   img-src     https://delegate.network     the Login widget's Delegate mark
+#   style-src   'unsafe-inline'              the Login widget's own styles (the review bar needs nothing here)
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://folio.engine9.io; frame-src https://folio.engine9.io; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://folio.engine9.io; connect-src 'self' https://folio.engine9.io https://delegate.network; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://delegate.network; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

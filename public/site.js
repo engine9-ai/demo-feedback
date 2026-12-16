@@ -1,21 +1,12 @@
-// Calls to action that open Folio's feedback panel. Folio's embed has no API to open it, so these press the
-// button the embed adds to the end of <body>. If it has not loaded yet, a link just goes where it points and a
-// button says so in the nearest status line.
-const folioButton = () => [...document.querySelectorAll('body > button[aria-haspopup="dialog"]')].pop();
-
+// Calls to action that start a review with Folio's review tool. The tool does nothing until a page is opened with
+// ?folio_review in its address (or from a review link), so these open the page they point to (or this one) with it.
 document.addEventListener('click', (event) => {
   const cta = event.target.closest('[data-open-feedback]');
   if (!cta) return;
-  const button = folioButton();
-  if (button) {
-    event.preventDefault();
-    button.click();
-    return;
-  }
-  const status = document.getElementById('say-status');
-  if (cta.tagName === 'BUTTON' && status) {
-    status.textContent = 'The feedback tool has not loaded yet. Please try again in a moment.';
-  }
+  event.preventDefault();
+  const url = new URL(cta.getAttribute('href') || location.href, location.href);
+  url.searchParams.set('folio_review', '');
+  location.assign(url.href);
 });
 
 // Instant Second Opinion (Home). Runs entirely in the page: nothing typed is sent or stored.

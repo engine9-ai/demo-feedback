@@ -1,5 +1,5 @@
 // Put a Folio site id (fbs-xxxxxxxx, from Folio's /keys page or an agent's add_report_site) into every page's
-// Report a problem script tag: npm run set-site fbs-1234abcd
+// review script tag: npm run set-site fbs-1234abcd
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const id = process.argv[2] || '';
