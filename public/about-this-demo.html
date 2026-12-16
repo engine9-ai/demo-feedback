@@ -40,7 +40,7 @@
       <li>Sign in with your email in the panel that opens (Folio uses Delegate, engine9’s sign-in). You need access to the demo’s folder in Folio; ask the engine9 team to add you.</li>
       <li>Choose <strong>Design</strong> or <strong>Function</strong>, say what’s wrong and press Send. Each report becomes a new folio, with the page’s address, your screen size and your browser.</li>
     </ol>
-    <p>There is plenty to object to. Some of it is on purpose.</p>
+    <p>There is plenty to object to. Most of it is on purpose, and all of it is fair game. The notices, rulings and statistics are jokes; the feedback button is not.</p>
     <h2>What the site adds</h2>
     <p>One line before <code>&lt;/body&gt;</code>:</p>
     <pre><code>&lt;script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" async&gt;&lt;/script&gt;</code></pre>
@@ -52,7 +52,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <a class="brand" href="/"><img src="/crest.svg" alt="" width="40" height="45"><span class="brand__name"><span class="brand__small">Department of</span>Second Opinions</span></a>
+      <a class="brand" href="/"><img src="/crest.svg" alt="" width="40" height="45"><span class="brand__name"><span class="brand__small">Departmnet of</span>Second Opinions</span></a>
       <p class="footer__statement">The Department of Second Opinions is committed to transparency, accountability and continuous improvement, subject to staffing availability and the outcome of several ongoing consultations.</p>
     </div>
     <nav class="footer__nav" aria-label="Footer">
@@ -62,12 +62,22 @@
       <a href="/complaints">Complaints About Complaints</a>
       <a href="/contact">Contact Someone Else</a>
     </nav>
+    <p class="footer__contact">Telephone: 020 7946 0 (the rest is available on request). Lines open Tuesdays, 10:00 to 09:45. This page was last updated on 31 February 2026.</p>
     <div class="footer__base">
       <p>© 2026 Department of Second Opinions. All rights reserved, several disputed.</p>
       <p><a href="/about-this-demo">A fictional institution created to demonstrate a website feedback tool.</a></p>
     </div>
   </div>
 </footer>
+<aside class="consent" id="consent" aria-label="Cookie notice" hidden>
+  <p class="consent__title">This website does not use cookies.</p>
+  <p id="consent-text" role="status">We nevertheless require your consent.</p>
+  <div class="consent__actions">
+    <button type="button" data-consent="accept">Accept</button>
+    <button type="button" data-consent="accept">Accept, Resentfully</button>
+    <button type="button" data-consent="decline">Decline</button>
+  </div>
+</aside>
 <script src="/site.js" defer></script>
 <!-- Folio's feedback button: the only line this site needs. -->
 <script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" data-label="Have your say" async></script>

@@ -29,13 +29,14 @@
   <div class="wrap split">
     <div>
       <p class="eyebrow">Established 1974</p>
-      <h1>We respectfully disagree.</h1>
-      <p class="lead">Whatever you’ve decided, our highly qualified team of opinion specialists is available to suggest something else.</p>
+      <h1>We <s>respectfully</s> disagree.</h1>
+      <p class="lead">Whatever you’ve decided, our highly qualified team of opinion specialists is available to suggest something else. You’re wrong. We just need a meeting to establish how.</p>
       <p>Since 1974, the Department of Second Opinions has provided impartial disagreement, independent reservations and professionally administered doubt to individuals, businesses and public institutions.</p>
       <div class="actions">
         <a class="button" href="/have-your-say">Request a Second Opinion</a>
         <a class="button button--ghost" href="/have-your-say" data-open-feedback>Question Our Approach</a>
       </div>
+      <p class="award"><strong>Winner:</strong> Best Proofread Webiste, Public Sector Excellance Awards 2025</p>
     </div>
     <figure class="figure">
       <img src="/building.svg" alt="Second Opinions House, a columned building with a flag" width="560" height="380">
@@ -44,14 +45,33 @@
   </div>
 </section>
 
+<section class="instant" aria-labelledby="instant">
+  <div class="wrap instant__inner">
+    <div>
+      <p class="eyebrow">Digital service</p>
+      <h2 id="instant">Instant Second Opinion</h2>
+      <p>Tell us what you’ve decided. We’ll take it from there, and away from you.</p>
+    </div>
+    <form id="instant-form" action="/have-your-say">
+      <label for="decision">What have you decided?</label>
+      <div class="instant__row">
+        <input id="decision" type="text" maxlength="80" autocomplete="off" placeholder="e.g. to get a fringe" required>
+        <button class="button" type="submit">Overrule Me</button>
+      </div>
+      <p class="instant__ruling" id="ruling" role="status"></p>
+      <p class="instant__note">Nothing you type leaves this page. Nor, frankly, should it.</p>
+    </form>
+  </div>
+</section>
+
 <section class="section section--paper" aria-labelledby="numbers">
   <div class="wrap">
     <div class="rule-title"><h2 id="numbers">The Department in Numbers</h2><span class="small">Year to date</span></div>
     <dl class="stats">
-      <div class="stat"><dt>Opinions issued</dt><dd>4,291</dd></div>
-      <div class="stat"><dt>Disagreement rate</dt><dd>98.2%</dd></div>
-      <div class="stat"><dt>Committees established</dt><dd>47</dd></div>
-      <div class="stat stat--zero"><dt>Matters conclusively settled</dt><dd>0</dd></div>
+      <div class="stat"><dt>Opinions issued</dt><dd>4,291</dd><dd class="stat__note">Of which requested: 6</dd></div>
+      <div class="stat"><dt>Disagreement rate</dt><dd>98.2%</dd><dd class="stat__note">The other 1.8% were on annual leave</dd></div>
+      <div class="stat"><dt>Committees established</dt><dd>47</dd><dd class="stat__note">Including one to find the other 46</dd></div>
+      <div class="stat stat--zero"><dt>Matters conclusively settled</dt><dd>0</dd><dd class="stat__note">Up from 0 last year. A record</dd></div>
     </dl>
     <p class="fine">Figures are provisional, disputed and subject to further review.</p>
   </div>
@@ -63,13 +83,26 @@
       <p class="eyebrow">Our mandate</p>
       <h2 id="mandate">No good idea goes entirely unchallenged.</h2>
       <p class="lead">We believe that every decision, regardless of its merit, deserves further scrutiny.</p>
-      <p>Through a rigorous programme of consultation, reconsideration and occasional obstruction, we ensure that no good idea goes entirely unchallenged.</p>
+      <p>Through a rigorous programme of consultation, reconsideration and occasional obstruction, we ensure that no good idea goes entirely unchallenged. Bad ideas are generally approved, as nobody wants to be in the meeting.</p>
       <p><a href="/departments">Meet our departments</a></p>
     </div>
     <figure class="figure figure--committee">
       <img src="/committee.svg" alt="Seven officials seated along a long table, one with a hand raised" width="560" height="340">
-      <figcaption>The Standing Committee on Committees, in session.</figcaption>
+      <figcaption>The Standing Committee on Committees, seated. One member has asked to leave. The vote is on Thursday.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="section section--minister" aria-labelledby="minister">
+  <div class="wrap minister">
+    <img class="minister__photo" src="/images/minister_FINAL_v7_useTHISone(2).jpg" alt="minister_FINAL_v7_useTHISone(2).jpg" width="220" height="260">
+    <div>
+      <p class="eyebrow">Ministerial welcome</p>
+      <h2 id="minister">A personal message from [MINISTER NAME]</h2>
+      <p>It gives me great [EMOTION] to welcome you to the Department of [CHECK WHICH ONE]. In my [NUMBER] years in this role I have been consistently [POSITIVE ADJECTIVE] by the staff, none of whom I could pick out of a line-up.</p>
+      <p>Lorem ipsum dolor sit amet, and I mean that sincerely.</p>
+      <p class="minister__sign">The Rt Hon. [IS IT STILL THE SAME ONE?]</p>
+    </div>
   </div>
 </section>
 
@@ -86,6 +119,14 @@
         <div><h3>Consensus narrowly avoided at quarterly meeting.</h3><p>Officials credit extensive preparation.</p></div>
       </li>
       <li class="announcement">
+        <time datetime="2026-11-18">18 November 2026</time>
+        <div><h3>Fire drill enters third week of deliberation.</h3><p>Members remain split on whether to leave. The building is, in the majority view, only slightly on fire.</p></div>
+      </li>
+      <li class="announcement">
+        <time>31 November 2026</time>
+        <div><h3>Employee who was right all along escorted from premises.</h3><p>“It was creating an atmosphere,” said a spokesperson.</p></div>
+      </li>
+      <li class="announcement">
         <time datetime="2026-11-09">9 November 2026</time>
         <div><h3>New efficiency initiative postponed.</h3><p>Additional meetings have been scheduled to establish why.</p></div>
       </li>
@@ -96,7 +137,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <a class="brand" href="/"><img src="/crest.svg" alt="" width="40" height="45"><span class="brand__name"><span class="brand__small">Department of</span>Second Opinions</span></a>
+      <a class="brand" href="/"><img src="/crest.svg" alt="" width="40" height="45"><span class="brand__name"><span class="brand__small">Departmnet of</span>Second Opinions</span></a>
       <p class="footer__statement">The Department of Second Opinions is committed to transparency, accountability and continuous improvement, subject to staffing availability and the outcome of several ongoing consultations.</p>
     </div>
     <nav class="footer__nav" aria-label="Footer">
@@ -106,12 +147,22 @@
       <a href="/complaints">Complaints About Complaints</a>
       <a href="/contact">Contact Someone Else</a>
     </nav>
+    <p class="footer__contact">Telephone: 020 7946 0 (the rest is available on request). Lines open Tuesdays, 10:00 to 09:45. This page was last updated on 31 February 2026.</p>
     <div class="footer__base">
       <p>© 2026 Department of Second Opinions. All rights reserved, several disputed.</p>
       <p><a href="/about-this-demo">A fictional institution created to demonstrate a website feedback tool.</a></p>
     </div>
   </div>
 </footer>
+<aside class="consent" id="consent" aria-label="Cookie notice" hidden>
+  <p class="consent__title">This website does not use cookies.</p>
+  <p id="consent-text" role="status">We nevertheless require your consent.</p>
+  <div class="consent__actions">
+    <button type="button" data-consent="accept">Accept</button>
+    <button type="button" data-consent="accept">Accept, Resentfully</button>
+    <button type="button" data-consent="decline">Decline</button>
+  </div>
+</aside>
 <script src="/site.js" defer></script>
 <!-- Folio's feedback button: the only line this site needs. -->
 <script src="https://folio.engine9.io/embed/feedback.js" data-site="fbs-beafc29b" data-label="Have your say" async></script>

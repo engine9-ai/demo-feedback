@@ -81,8 +81,8 @@ main { display: block; }
 .stat dd { margin: 0; font: 600 44px/1 var(--serif); color: var(--navy); }
 .stat--zero dd { color: var(--burgundy); }
 .stats + .fine { margin-top: 12px; }
-/* The committee photograph sits a little out of line with its column. */
-.figure--committee { margin: 46px -38px 0 52px; }
+/* Planted: the committee picture is crooked and sits on top of the text beside it. */
+.figure--committee { margin: 46px -48px 0 -110px; transform: rotate(-5deg); }
 .announcements { list-style: none; margin: 0; padding: 0; }
 .announcement { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .announcement time { font-size: 14px; color: var(--muted); padding-top: 4px; }
@@ -95,7 +95,8 @@ main { display: block; }
 .dept:nth-child(even) { border-top-color: var(--burgundy); }
 .dept__num { font: 600 12px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .dept h2 { font-size: 24px; margin-bottom: 10px; }
-.dept h2.dept__title--minor { font-size: 38px; }
+/* Planted: the Ministry of Minor Adjustments has been adjusting its own heading. */
+.dept h2.dept__title--minor { font: 700 46px/1.05 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive; color: #c2188f; transform: rotate(-2deg); }
 .dept__motto { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font: italic 16px var(--serif); color: var(--burgundy); }
 .leadership { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
 .figure--chair { max-width: 380px; }
@@ -144,8 +145,8 @@ main { display: block; }
 .callout p { color: #d6dbe3; font-size: 15px; }
 .callout p.callout__num { color: #fff; font: 600 56px/1 var(--serif); }
 .figure--diagram { margin-top: 40px; }
-/* Room for further publications, should any be approved. */
-.section--publications { margin-top: 380px; }
+/* Planted: far too much whitespace, with a notice adrift in it. */
+.blank-notice { margin: 330px 0; text-align: center; font-size: 13px; color: var(--muted); }
 .pubs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .pub { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
 .pub__cover { background: var(--navy); color: #fff; padding: 22px 18px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 4px solid var(--brass); }
@@ -195,12 +196,47 @@ pre { background: #fff; border: 1px solid var(--line); padding: 14px 16px; overf
 .footer__base p { margin: 0; }
 .footer__base a { color: #c3cad5; font-style: italic; }
 
+[hidden] { display: none !important; }
+h1 s { color: var(--burgundy); text-decoration-thickness: 4px; }
+.award { display: inline-block; margin: 26px 0 0; padding: 8px 14px; border: 1px solid var(--brass); background: #fff; font-size: 14px; }
+.stat dd.stat__note { margin-top: 10px; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.instant { background: var(--burgundy); color: #fff; padding: 44px 0; }
+.instant__inner { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
+.instant h2 { color: #fff; }
+.instant .eyebrow { color: #f0d3d8; }
+.instant label { display: block; font-weight: 600; margin-bottom: 8px; }
+.instant__row { display: flex; gap: 10px; }
+.instant input { flex: 1 1 200px; min-width: 0; padding: 12px 14px; border: 2px solid #fff; border-radius: 2px; font: inherit; color: var(--ink); background: #fff; }
+.instant .button { background: var(--navy); border-color: var(--navy); }
+.instant .button:hover { background: var(--navy-deep); }
+.instant__ruling { margin: 18px 0 0; font: italic 23px/1.35 var(--serif); overflow-wrap: anywhere; }
+.instant__note { margin: 12px 0 0; font-size: 13px; color: #f0d3d8; }
+.minister { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: start; }
+.minister__photo { width: 220px; height: 260px; border: 1px solid #b9b2a2; background: #e7e3d8; font-size: 13px; overflow-wrap: anywhere; }
+.minister__sign { font: italic 20px var(--serif); color: var(--navy); }
+.section--minister { border-top: 1px solid var(--line); }
+.dept__recent { font-size: 15px; color: #3a4352; }
+.offices { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+/* Planted: the Sydney office is the London office, upside down. There is no third office. */
+.figure--sydney img { transform: rotate(180deg); }
+/* Planted: an accessibility notice nobody can read. */
+.rights { font-size: 8px; line-height: 1.3; color: #e2ded2; }
+.footer__contact { margin: 0; padding: 18px 0 0; font-size: 14px; }
+.consent { position: fixed; left: 16px; bottom: 16px; z-index: 50; width: 400px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--burgundy); box-shadow: 0 8px 28px rgba(24, 39, 60, 0.25); font-size: 15px; }
+.consent p { margin: 0 0 12px; }
+.consent .consent__title { font: 600 19px var(--serif); color: var(--navy); margin-bottom: 4px; }
+.consent__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.consent button { padding: 8px 12px; border: 1px solid var(--navy); border-radius: 2px; background: #fff; color: var(--navy); font: 600 14px var(--sans); cursor: pointer; }
+.consent button:hover { background: var(--ivory); }
+
 @media (max-width: 900px) {
   .split, .leadership, .chart-layout, .say-panel, .commitment { grid-template-columns: 1fr; gap: 32px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .pubs { grid-template-columns: repeat(2, 1fr); }
   .legend { grid-template-columns: repeat(2, 1fr); }
   .figure--committee { margin: 0; }
+  .instant__inner { grid-template-columns: 1fr; gap: 20px; }
+  .chart__bar { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
@@ -210,5 +246,11 @@ pre { background: #fff; border: 1px solid var(--line); padding: 14px 16px; overf
   .quote { padding: 28px 24px; }
   .quote blockquote { font-size: 23px; }
   .footer__top { grid-template-columns: 1fr; }
-  .section--publications { margin-top: 220px; }
+  .blank-notice { margin: 200px 18px; }
+  .offices, .minister { grid-template-columns: 1fr; }
+  .instant__row { flex-wrap: wrap; }
+  .dept h2.dept__title--minor { font-size: 34px; }
+  .register th, .register td { padding: 10px; font-size: 14px; }
+  .status { white-space: normal; }
+  .consent { left: 10px; right: 10px; bottom: 68px; width: auto; }
 }

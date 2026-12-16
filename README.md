@@ -5,10 +5,14 @@ A plain HTML website with Folio's **Report a problem** button, at **https://demo
 It shows that any site can send bug reports to Folio with one script tag: no engine9 core, no build step, no server
 code and no keys. The site is the Department of Second Opinions, a made-up government department that solicits
 feedback but can never reach a consensus. Its four pages (Home, Our Departments, Findings & Opinions, Have Your Say)
-have a few imperfections left in on purpose and not labelled, so there is something to report: a heading in a
-different size, an image out of line, a gap that is far too big, an empty chair captioned "Our Director of
-Decisions", a chart with a needlessly complicated legend, two figures that contradict each other, a "Pending
-Approval" button that does nothing, and a long-winded paragraph about brevity.
+have a few imperfections left in on purpose and not labelled, so there is something to report: misspellings (the
+award on Home, the footer's department name), a crooked picture on top of its text, a broken photo and unfilled
+placeholders in the Minister's message, impossible dates, a pink Comic Sans heading, repeated reference numbers, an
+upside-down office, a missing third office, an empty chair as "Our Director of Decisions", a chart with a fifth
+quarter that adds up to 124%, figures that contradict each other, a huge gap, a "Pending Approval" button that never
+approves, an unreadable accessibility notice and a long-winded paragraph about brevity.
+
+The cookie notice and Instant Second Opinion are jokes too: the site sets no cookies and sends nothing typed there.
 
 ## What makes the button work
 
@@ -40,7 +44,7 @@ The only step for a person is signing in when they send a report.
 ## Files
 
 - `public/*.html`: the pages. Each has the same header, footer and Folio tag; there is no template.
-- `public/styles.css`, `public/site.js` (opens the feedback panel from calls to action), `public/*.svg` (the crest
+- `public/styles.css`, `public/site.js` (opens the feedback panel from calls to action, and runs the jokes), `public/*.svg` (the crest
   and illustrations).
 - `public/_redirects`: the old garden pages (`/plots`, `/events`) go to their nearest replacements.
 - `public/_headers`: the security headers, including the Content-Security-Policy.
