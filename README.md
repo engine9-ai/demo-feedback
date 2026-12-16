@@ -25,7 +25,8 @@ The cookie notice and Instant Second Opinion are jokes too: the site sets no coo
 - **The site's Content-Security-Policy** (`public/_headers`) allows `https://folio.engine9.io` in `script-src` and
   `frame-src`. Nothing else is needed.
 
-Everything else happens in Folio: people sign in there (Delegate), Folio checks they have access to the site's folder,
+Everything else happens in Folio: people sign in there with one click on Log in with Google in the panel (the tab goes
+through Delegate and comes back to the page), Folio checks they have access to the site's folder,
 and each report becomes a new folio there. The site never sees who signed in or what they wrote.
 
 ## Setting it up
