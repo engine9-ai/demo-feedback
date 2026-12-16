@@ -36,7 +36,7 @@
   <div class="wrap prose">
     <h2>Try it</h2>
     <ol>
-      <li><a href="/?folio_review">Start a review</a> (or choose an option on <a href="/have-your-say">Have Your Say</a>). A bar appears at the bottom of the page. Without that, visitors see nothing: the site looks exactly as it would live.</li>
+      <li>Find the review bar at the bottom of every page. Its × tucks it away into a <strong>Review</strong> button in the corner, which brings it back.</li>
       <li>Press <strong>Login</strong> on the bar. This tab goes through Delegate (engine9’s sign-in) to Google and comes back to the same page. Use <em>Switch email</em> if it picks the wrong address. You need access to the demo’s folder in Folio, or a review link from the engine9 team.</li>
       <li>Press <strong>Comment</strong> and click the thing that is wrong. Choose <em>Looks wrong</em> or <em>Doesn’t work</em>, say what should change and press Send. Or press <strong>What do you think?</strong> for a verdict on the whole page.</li>
       <li>Each comment becomes a new folio, with the page, the element you clicked, the review round, your screen size and your browser. A numbered pin marks the spot when you come back.</li>
@@ -44,7 +44,8 @@
     <p>There is plenty to object to. Most of it is on purpose, and all of it is fair game. The notices, rulings and statistics are jokes; the review tool is not.</p>
     <h2>What the site adds</h2>
     <p>One line before <code>&lt;/body&gt;</code>:</p>
-    <pre><code>&lt;script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" async&gt;&lt;/script&gt;</code></pre>
+    <pre><code>&lt;script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" data-start="always" async&gt;&lt;/script&gt;</code></pre>
+    <p><code>data-start="always"</code> shows the bar to every visitor, which suits a demo. A live site leaves it out: then visitors see nothing, and the bar appears only for someone who opens a review link, or a page with <code>?folio_review</code> in its address.</p>
     <p>Because this site sends a Content-Security-Policy, it lists Folio’s address in <code>script-src</code> and <code>connect-src</code>, and Delegate’s for the Login widget. The script runs on the page (that is how it knows what you clicked), but it only ever holds a review token that can file comments for this site as you; never your Folio sign-in.</p>
     <p>It is plain HTML on Cloudflare: no engine9 core, no build step, no server code and no keys.</p>
   </div>
@@ -80,7 +81,7 @@
   </div>
 </aside>
 <script src="/site.js" defer></script>
-<!-- Folio's review tool: the only line this site needs. It shows nothing until a review starts (?folio_review). -->
-<script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" async></script>
+<!-- Folio's review tool: the only line this site needs. data-start="always" shows its bar on every page; without it, the bar appears only once a review starts (?folio_review). -->
+<script src="https://folio.engine9.io/embed/review.js" data-site="fbs-beafc29b" data-start="always" async></script>
 </body>
 </html>

@@ -18,12 +18,13 @@ The cookie notice and Instant Second Opinion are jokes too: the site sets no coo
 
 - **One tag on every page**, before `</body>`:
   ```html
-  <script src="https://folio.engine9.io/embed/review.js" data-site="fbs-xxxxxxxx" async></script>
+  <script src="https://folio.engine9.io/embed/review.js" data-site="fbs-xxxxxxxx" data-start="always" async></script>
   ```
-  It shows nothing until a review starts: a page opened with `?folio_review` (try
-  https://demo-feedback.engine9.io/?folio_review), or from a review link Folio makes for a named reviewer. The calls
-  to action on Have Your Say (and a few elsewhere, marked `data-open-feedback`) open their page with `?folio_review`
-  (`public/site.js`).
+  `data-start="always"` shows the review bar on every page to every visitor, so nobody has to know how to start a
+  review. A live site leaves it out: then the bar appears only once a review starts, from a page opened with
+  `?folio_review` or a review link Folio makes for a named reviewer. The calls to action on Have Your Say (and a few
+  elsewhere, marked `data-open-feedback`) still open their page with `?folio_review` (`public/site.js`), so they work
+  either way.
 - **The site's Content-Security-Policy** (`public/_headers`) allows `https://folio.engine9.io` in `script-src` and
   `connect-src`, and `https://delegate.network` plus `'unsafe-inline'` styles for the Login widget. Nothing else.
 
